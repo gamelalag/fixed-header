@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giao diện Facebook Giản lược</title>
+    <style>
+        /* --- 1. CÀI ĐẶT CHUNG --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5; /* Màu nền xám đặc trưng của Facebook */
+        }
+
+        /* --- 2. HEADER CỐ ĐỊNH --- */
+        .header {
+            position: fixed; /* Ghim chặt lên màn hình */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Đổ bóng cho header */
+            z-index: 100; /* Đảm bảo header luôn nằm trên cùng */
+
+            /* Dùng flexbox để dàn hàng ngang Logo và thanh tìm kiếm */
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .logo {
+            color: #1877f2; /* Màu xanh Facebook */
+            font-size: 24px;
+            font-weight: bold;
+            margin-right: 20px;
+        }
+        .search-bar {
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: none;
+            background-color: #f0f2f5;
+            outline: none;
+            width: 250px;
+        }
+
+        /* --- 3. BỐ CỤC 3 CỘT KHUNG CHÍNH --- */
+        .main-container {
+            /* Đẩy nội dung xuống 80px để không bị Header che mất (60px header + 20px khoảng cách) */
+            padding-top: 80px;
+            display: flex; /* Bật Flexbox để chia 3 cột */
+            justify-content: center; /* Căn giữa toàn bộ nội dung */
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 20px; /* Khoảng cách giữa 3 cột */
+        }
+
+        /* --- 4. SIDEBAR (CỘT TRÁI & PHẢI) --- */
+        .sidebar {
+            width: 280px; /* Chiều rộng cố định cho cột 2 bên */
+            position: sticky; /* BÍ KÍP: Giúp cột dính lại khi cuộn chuột */
+            top: 80px; /* Vị trí bắt đầu dính */
+            height: calc(100vh - 80px); /* Chiều cao bằng màn hình trừ đi phần header */
+            overflow-y: auto; /* Tạo thanh cuộn riêng nếu nội dung quá dài */
+        }
+        .sidebar ul {
+            list-style: none; /* Xóa dấu chấm tròn của thẻ li */
+        }
+        .sidebar li {
+            padding: 10px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .sidebar li:hover {
+            background-color: #e4e6e9; /* Đổi màu khi di chuột vào */
+        }
+
+        /* --- 5. NỘI DUNG CHÍNH (CỘT GIỮA) --- */
+        .content {
+            flex: 1; /* Chiếm toàn bộ không gian còn lại ở giữa */
+            max-width: 600px; /* Giới hạn chiều rộng để dễ đọc */
+        }
+        .post {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            /* Tạo nội dung giả đủ dài để bạn cuộn chuột kiểm tra giao diện */
+            min-height: 300px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">facebook</div>
+    <input type="text" class="search-bar" placeholder="Tìm kiếm trên Facebook">
+</header>
+
+<div class="main-container">
+
+    <aside class="sidebar left-sidebar">
+        <ul>
+            <li><strong>Nguyễn Văn A</strong></li>
+            <li>Bạn bè</li>
+            <li>Kỷ niệm</li>
+            <li>Đã lưu</li>
+            <li>Nhóm</li>
+            <li>Video</li>
+            <li>Marketplace</li><li>Sự kiện</li><li>Quản lý quảng cáo</li><li>Hiến máu</li>
+        </ul>
+    </aside>
+
+    <main class="content">
+        <div class="post">
+            <h3>Người dùng 1</h3>
+            <p>Đây là một bài viết mẫu trên Facebook. Bạn hãy thử cuộn chuột xuống để xem thanh Header và 2 Sidebar hoạt động như thế nào nhé!</p>
+        </div>
+        <div class="post">
+            <h3>Người dùng 2</h3>
+            <p>Nội dung bài viết thứ 2. Thuộc tính `position: sticky` hoạt động rất tuyệt vời!</p>
+        </div>
+        <div class="post">
+            <h3>Người dùng 3</h3>
+            <p>Nội dung bài viết thứ 3.</p>
+        </div>
+    </main>
+
+    <aside class="sidebar right-sidebar">
+        <h4>Người liên hệ</h4>
+        <br>
+        <ul>
+            <li>Hoàng B</li>
+            <li>Lê C</li>
+            <li>Phạm D</li>
+        </ul>
+    </aside>
+
+</div>
+
+</body>
+</html>
